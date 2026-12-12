@@ -1,0 +1,49 @@
+\subsection*{Laboratorios Virtuales VR --- Politécnico Colombiano Jaime Isaza Cadavid}
+
+\textbf{Proyecto personal} | Unity 6.3 LTS $\cdot$ Meta Quest 2 $\cdot$ C\# $\cdot$ OpenXR $\cdot$ Meta XR SDK
+
+\medskip
+
+Sucesor del Semillero de Investigación \textit{Ambientes Inmersivos de Aprendizaje (AIA)}, del cual el autor fue fundador. El semillero produjo modelos 3D de espacios del Politécnico y un prototipo de campus virtual en VRChat; al cerrar por falta de apoyo institucional, este proyecto continúa esa línea de forma privada con un nuevo propósito: usar esos entornos como escenario para \textbf{prácticas de laboratorio interactivas en Realidad Virtual}.
+
+\medskip
+
+La plataforma complementa los laboratorios presenciales de ingeniería del Politécnico Colombiano Jaime Isaza Cadavid, permitiendo a los estudiantes realizar prácticas guiadas de forma inmersiva en los propios espacios digitalizados de la institución.
+
+\medskip
+
+\textbf{Características principales:}
+\begin{itemize}
+  \item Triple modalidad desde un único proyecto Unity: standalone en Meta Quest 2,
+        PC VR vía Link/AirLink y escritorio (WASD + ratón en primera persona).
+  \item Cuatro módulos temáticos — Física del Movimiento, Ondas y Óptica, Química,
+        Electricidad y Magnetismo — con prácticas basadas en las guías universitarias
+        oficiales más una práctica VR-exclusiva por módulo.
+  \item Modo Guiado (instrucciones y evaluación con reporte local) y Modo Sandbox
+        (exploración libre sin restricciones), ambos sobre la misma escena.
+  \item Entorno 3D basado en el Bloque R27 real del Politécnico, modelado durante el
+        Semillero AIA, con sistema de acceso por salones según la práctica activa.
+  \item Distribución como APKs independientes vía GitHub Releases, instalables
+        directamente sin pasar por la Meta Store.
+\end{itemize}
+
+\medskip
+
+\textbf{Práctica 1.1 — Cinemática en una Dimensión (en desarrollo):}
+Simula un carril de aire con fotocompuertas. El estudiante lanza un carrito, observa
+el vector de velocidad en tiempo real y registra únicamente los tiempos medidos por
+las compuertas, calculando velocidad de forma manual para fomentar el razonamiento
+físico en lugar de la lectura pasiva de resultados.
+
+\medskip
+
+\textbf{Decisiones técnicas destacadas:}
+\begin{itemize}
+  \item Carga aditiva de escenas: el XR Rig vive en una escena base compartida y
+        no se duplica entre prácticas.
+  \item Rigidbody cinemático en objetos de experimento: habilita detección de
+        triggers sin ceder el control del movimiento al motor de físicas.
+  \item Vector de velocidad con LineRenderer en espacio del mundo en lugar de
+        gráfica x(t), para fomentar observación directa del fenómeno.
+  \item Pipeline de iluminación bakeada con perfiles diferenciados Quest 2 / PC.
+\end{itemize}

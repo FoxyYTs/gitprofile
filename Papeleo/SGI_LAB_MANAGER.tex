@@ -1,0 +1,229 @@
+\documentclass[11pt, a4paper]{article}
+
+% ─── Paquetes ────────────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[top=1.8cm, bottom=1.8cm, left=2cm, right=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{lmodern}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{fontawesome5}
+
+% ─── Colores ─────────────────────────────────────────────────────────────────
+\definecolor{primary}{HTML}{1A237E}
+\definecolor{accent}{HTML}{3F51B5}
+\definecolor{darkgray}{HTML}{424242}
+\definecolor{lightgray}{HTML}{F5F5F5}
+\definecolor{rulecol}{HTML}{C5CAE9}
+\definecolor{tagbg}{HTML}{E8EAF6}
+
+% ─── Hyperref ────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  urlcolor=accent,
+  linkcolor=accent,
+  pdftitle={SGI LAB MANAGER — Contexto de Proyecto},
+  pdfauthor={Jose Andres Daza Gallego},
+}
+
+\pagestyle{empty}
+
+% ─── Secciones ───────────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{primary}}{}{0em}{}[{\color{rulecol}\titlerule[1pt]}]
+\titlespacing{\section}{0pt}{12pt}{5pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{accent}}{}{0em}{}
+\titlespacing{\subsection}{0pt}{8pt}{3pt}
+
+% ─── Listas compactas ────────────────────────────────────────────────────────
+\setlist[itemize]{leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt}
+
+% ─── Tag de tecnología ───────────────────────────────────────────────────────
+\newcommand{\tech}[1]{%
+  \colorbox{tagbg}{\small\texttt{\color{primary}#1}}%
+}
+
+% ─── Línea de módulo ─────────────────────────────────────────────────────────
+\newcommand{\modulo}[2]{%
+  \noindent\textbf{\color{primary}#1}\hfill\textit{\small\color{darkgray}#2}\\[-2pt]
+}
+
+% ═════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+% ─── Encabezado ──────────────────────────────────────────────────────────────
+\begin{center}
+  {\LARGE\bfseries\color{primary} SGI LAB MANAGER}\\[4pt]
+  {\large\color{darkgray} Sistema de Gestión de Inventarios — Laboratorio Integrado}\\[2pt]
+  {\small\color{darkgray} Politécnico Colombiano Jaime Isaza Cadavid (PCJIC) · Rionegro, Colombia}\\[6pt]
+  \href{https://github.com/FoxyYTs/SGI_LAB_MANAGER_BACKEND}{\faGithub\ Backend} \quad
+  \href{https://github.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND}{\faGithub\ Frontend} \quad
+  \href{https://sgilabmanager.foxyyts.qzz.io}{\faGlobe\ Demo en producción}
+\end{center}
+
+\vspace{4pt}
+{\color{rulecol}\hrule height 1.5pt}
+\vspace{8pt}
+
+% ─── Descripción general ─────────────────────────────────────────────────────
+\section{Descripción general}
+
+SGI LAB MANAGER es una plataforma completa de gestión para el Laboratorio Integrado del PCJIC Rionegro,
+desarrollada de principio a fin como proyecto independiente. El sistema cubre el ciclo de vida completo
+de los insumos del laboratorio: control de inventario, préstamos a docentes, seguridad química (SGA/GHS),
+horarios académicos, reportes en PDF y formularios públicos accesibles por código QR.
+
+La aplicación opera en producción bajo infraestructura propia con acceso remoto seguro
+a través de \textbf{Cloudflare Zero Trust Tunnel}, respaldos automáticos cifrados y monitor
+de disponibilidad con notificaciones por Telegram.
+
+\begin{center}
+\tech{Flutter} \tech{Dart} \tech{Django REST Framework} \tech{Python}
+\tech{PostgreSQL} \tech{Docker} \tech{Nginx} \tech{Gunicorn} \tech{JWT}
+\tech{ReportLab} \tech{Groq / Llama 3.1} \tech{Cloudflare Tunnel} \tech{AGPL v3}
+\end{center}
+
+% ─── Stack técnico ────────────────────────────────────────────────────────────
+\section{Arquitectura y stack}
+
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+  \textbf{\color{primary}Frontend} &
+    Flutter multiplataforma (Android, Web, Linux). Estado con Provider.
+    Sincronización offline mediante cola SQLite + \texttt{connectivity\_plus}.
+    Caché en SQLite con refresco automático al recuperar red. \\[4pt]
+  \textbf{\color{primary}Backend}  &
+    Django REST Framework con autenticación JWT (\texttt{simplejwt}) y
+    blacklist de tokens al cerrar sesión. Sistema de permisos propio por rol
+    y usuario. Rate limiting diferenciado para endpoints públicos. \\[4pt]
+  \textbf{\color{primary}Base de datos} &
+    PostgreSQL 15 con índices, \texttt{CheckConstraints} NFPA,
+    \texttt{UniqueConstraints} y claves foráneas con \texttt{SET\_NULL}. \\[4pt]
+  \textbf{\color{primary}Infraestructura} &
+    Docker Compose (backend, DB, Nginx, Cloudflare Tunnel).
+    Gunicorn 4 workers. Build web de Flutter servido por Nginx.
+    Acceso a producción exclusivamente a través de Cloudflare Zero Trust. \\[4pt]
+  \textbf{\color{primary}DevOps}   &
+    Respaldo automático: \texttt{pg\_dump} → gzip → GPG AES-256 → GitHub privado.
+    Timers systemd (2 AM diario + 10 min al arrancar).
+    Monitor de disponibilidad cada 5 min con alertas Telegram por cambio de estado.
+    Reinicio automático de contenedores con política \texttt{unless-stopped}. \\
+\end{tabularx}
+
+% ─── Módulos del sistema ──────────────────────────────────────────────────────
+\section{Módulos del sistema}
+
+\subsection{Inventario}
+
+Control completo de insumos del laboratorio organizados en cuatro tipos:
+Implementos, Vidriería, Químicos y Equipos.
+Cada insumo soporta múltiples \textbf{presentaciones} (frascos, cajas, unidades) con
+stock, unidad de medida y foto independientes.
+El sistema calcula el \textbf{semáforo de stock} en tiempo real
+(\textcolor{red}{Rojo} ≤ mínimo, \textcolor{orange}{Amarillo} ≤ 1.5× mínimo, \textcolor{green!60!black}{Verde} en stock).
+
+\subsection{Seguridad Química — SGA / GHS}
+
+\begin{itemize}
+  \item \textbf{Extracción de FDS con IA}: el usuario sube el PDF de la Ficha de Datos de Seguridad;
+    \texttt{pypdf} extrae el texto localmente y lo envía a \textbf{Groq} (\texttt{llama-3.1-8b-instant})
+    para obtener ~30 campos estructurados (pictogramas, frases H/P, NFPA 704, CAS, componentes, EPP…).
+    El frontend muestra un diferencial antes de confirmar el guardado.
+  \item \textbf{Etiqueta GHS en PDF}: generada con ReportLab sobre un canvas directo (sin overflow).
+    Layout Colmena Seguros en 4 tamaños (52×74 mm a 148×210 mm).
+    Incluye pictogramas GHS01–GHS09, palabra de advertencia, frases H/P,
+    íconos ISO 7010 de EPP, datos del proveedor y rombo NFPA 704.
+  \item \textbf{Ficha Colmena ARL}: exporta las secciones S1–S14 de la FDS formateadas
+    para el sistema de gestión de riesgo laboral requerido por la ARL en Colombia.
+\end{itemize}
+
+\subsection{Préstamos y movimientos}
+
+Flujo completo PENDIENTE → ACTIVO → DEVUELTO/RECHAZADO con descuento y
+reintegro de stock automático. Bitácora de movimientos con tipos
+ENTRADA, SALIDA, AJUSTE, ROTURA y CONSUMO\_PRÁCTICA.
+Validación de stock negativo con rechazo HTTP 400.
+Formulario público (sin login) accesible por QR para que docentes registren solicitudes.
+
+\subsection{Académico}
+
+Horario semanal interactivo (Lunes–Sábado, 6–21 h) para encargados y asignaturas.
+Gestión de Programas, Docentes, Áreas, Asignaturas y Guías de práctica con
+verificación de disponibilidad de insumos antes de iniciar una práctica.
+Formularios QR públicos para: registro de horas monitor, práctica docente
+y reporte de rotura de implementos.
+
+\subsection{Informes y reportes}
+
+Generación de 6 tipos de informes en PDF (ReportLab) con filtros por fecha:
+inventario general, stock crítico, préstamos, bitácora, horarios y resumen académico.
+Auditoría automática de cada PDF generado en \texttt{RegistroInforme}.
+
+\subsection{Usuarios y permisos}
+
+Sistema de roles (ADMIN, LAB, MONITOR, DOCENTE) con permisos granulares
+asignables por rol y por usuario individual.
+Recuperación de contraseña por correo con token hasheado en SHA-256 (anti-enumeración).
+Fotos de perfil con subida multipart, eliminación del archivo anterior y CORS en Nginx.
+Cambio de contraseña validado con la clave actual.
+
+% ─── Logros destacados ───────────────────────────────────────────────────────
+\section{Logros y decisiones de diseño destacadas}
+
+\begin{itemize}
+  \item \textbf{Sistema offline-first} en la app Flutter: cola SQLite sincroniza
+    acciones (aprobar/rechazar préstamos) cuando vuelve la red.
+    El login bloquea offline para proteger credenciales.
+
+  \item \textbf{JWT con refresco transparente}: un interceptor Dio detecta el HTTP 401,
+    renueva el token y reintenta la petición original sin intervención del usuario.
+    Lifetime reducido a 2 h para minimizar ventana de tokens robados.
+
+  \item \textbf{Seguridad del SECRET\_KEY}: Django falla al arrancar con
+    \texttt{ImproperlyConfigured} si la clave no está en \texttt{.env};
+    sin valor por defecto en \texttt{settings.py}.
+
+  \item \textbf{Cloudflare Tunnel}: los servidores no exponen ningún puerto
+    al exterior; todo el tráfico pasa por el túnel cifrado de Cloudflare.
+
+  \item \textbf{Respaldos cifrados automáticos}: \texttt{pg\_dump} | gzip | GPG AES-256
+    con push a repositorio GitHub privado y rotación local de 7 días.
+
+  \item \textbf{Notificaciones Android en background}: alertas de stock crítico,
+    fin de turno de monitor y servidor online/offline usando Workmanager,
+    con guard para una sola notificación por evento.
+\end{itemize}
+
+% ─── Datos del proyecto ───────────────────────────────────────────────────────
+\section{Datos del proyecto}
+
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+  \textbf{Rol}           & Desarrollador único — diseño, backend, frontend, DevOps e infraestructura \\
+  \textbf{Estado}        & En producción (\url{https://sgilabmanager.foxyyts.qzz.io}) \\
+  \textbf{Licencia}      & GNU AGPL v3 \\
+  \textbf{Repositorios}  &
+    \href{https://github.com/FoxyYTs/SGI_LAB_MANAGER_BACKEND}{github.com/FoxyYTs/SGI\_LAB\_MANAGER\_BACKEND} ·
+    \href{https://github.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND}{github.com/FoxyYTs/SGI\_LAB\_MANAGER\_FRONTEND} \\
+  \textbf{Tests}         & 92 tests Django · 71 pytest e2e · 22 Flutter e2e (auth, inventario, préstamos, SGA, horarios, QR) · v1.0 estable (jun 2026) \\
+\end{tabularx}
+
+\vspace{12pt}
+{\color{rulecol}\hrule}
+\vspace{4pt}
+\begin{center}
+  \small\color{darkgray}
+  Documento generado para portafolio · Jose Andres Daza Gallego ·
+  \href{https://foxyyts.qzz.io}{foxyyts.qzz.io}
+\end{center}
+
+\end{document}

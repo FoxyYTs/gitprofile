@@ -1,0 +1,209 @@
+\documentclass[11pt, a4paper]{article}
+
+% ─── Paquetes ────────────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[top=1.8cm, bottom=1.8cm, left=2cm, right=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{lmodern}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{fontawesome5}
+
+% ─── Colores ─────────────────────────────────────────────────────────────────
+\definecolor{primary}{HTML}{1A237E}
+\definecolor{accent}{HTML}{3F51B5}
+\definecolor{darkgray}{HTML}{424242}
+\definecolor{lightgray}{HTML}{F5F5F5}
+\definecolor{rulecol}{HTML}{C5CAE9}
+\definecolor{tagbg}{HTML}{E8EAF6}
+
+% ─── Hyperref ────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  urlcolor=accent,
+  linkcolor=accent,
+  pdftitle={Pensum Interactivo — Contexto de Proyecto},
+  pdfauthor={Jose Andres Daza Gallego},
+}
+
+\pagestyle{empty}
+
+% ─── Secciones ───────────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{primary}}{}{0em}{}[{\color{rulecol}\titlerule[1pt]}]
+\titlespacing{\section}{0pt}{12pt}{5pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{accent}}{}{0em}{}
+\titlespacing{\subsection}{0pt}{8pt}{3pt}
+
+% ─── Listas compactas ────────────────────────────────────────────────────────
+\setlist[itemize]{leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt}
+
+% ─── Tag de tecnología ───────────────────────────────────────────────────────
+\newcommand{\tech}[1]{%
+  \colorbox{tagbg}{\small\texttt{\color{primary}#1}}%
+}
+
+% ─── Línea de módulo ─────────────────────────────────────────────────────────
+\newcommand{\modulo}[2]{%
+  \noindent\textbf{\color{primary}#1}\hfill\textit{\small\color{darkgray}#2}\\[-2pt]
+}
+
+% ═════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+% ─── Encabezado ──────────────────────────────────────────────────────────────
+\begin{center}
+  {\LARGE\bfseries\color{primary} Pensum Interactivo}\\[4pt]
+  {\large\color{darkgray} Visualizador interactivo de pensum académico}\\[2pt]
+  {\small\color{darkgray} Politécnico Colombiano Jaime Isaza Cadavid (PCJIC) · Rionegro, Colombia}\\[6pt]
+  \href{https://github.com/FoxyYTs/pensum-interactivo}{\faGithub\ Repositorio} \quad
+  \href{https://foxyyts.github.io/pensum-interactivo/}{\faGlobe\ Sitio en producción}
+\end{center}
+
+\vspace{4pt}
+{\color{rulecol}\hrule height 1.5pt}
+\vspace{8pt}
+
+% ─── Descripción general ─────────────────────────────────────────────────────
+\section{Descripción general}
+
+Pensum Interactivo es una aplicación web de código abierto que permite a los estudiantes
+del Politécnico Colombiano Jaime Isaza Cadavid visualizar y planificar su trayectoria
+académica de forma gráfica e interactiva. El proyecto es un \textbf{fork adaptado} de
+\href{https://github.com/booterman98/malla-interactiva}{malla-interactiva} (proyecto
+chileno original), portado y extendido para las carreras y la estructura académica del PCJIC.
+
+El sitio está desplegado como \textbf{Progressive Web App (PWA)} sobre GitHub Pages con
+build automatizado vía GitHub Actions, sin costo de infraestructura y con soporte para
+modo oscuro automático.
+
+\begin{center}
+\tech{JavaScript (ES6+)} \tech{D3.js} \tech{HTML5} \tech{CSS3 / Bootstrap 4}
+\tech{jQuery} \tech{GitHub Pages} \tech{GitHub Actions} \tech{PWA}
+\end{center}
+
+% ─── Qué hace ────────────────────────────────────────────────────────────────
+\section{Funcionalidades}
+
+\subsection{Visualización del pensum}
+
+El pensum de cada carrera se representa como un grafo dirigido renderizado con
+\textbf{D3.js}: cada asignatura es un nodo con su nombre, sigla, créditos y
+prerrequisitos. Al aprobar una asignatura (clic), el sistema evalúa en tiempo real
+qué asignaturas quedan desbloqueadas según los prerrequisitos definidos.
+
+\begin{itemize}
+  \item Resaltado visual de asignaturas disponibles, bloqueadas y aprobadas.
+  \item Contador de créditos académicos aprobados y porcentaje de avance.
+  \item Persistencia local: el estado de asignaturas aprobadas se guarda en
+    \texttt{localStorage} entre sesiones.
+  \item Soporte para compartir el estado del pensum mediante un código exportable.
+\end{itemize}
+
+\subsection{Selección de carrera en primera visita}
+
+Al ingresar por primera vez (sin carrera guardada), se presenta un menú de selección
+con todas las carreras disponibles antes de mostrar el pensum, evitando cargar una
+carrera genérica por defecto.
+
+\subsection{Generadora de pensum personalizado}
+
+Módulo que permite al estudiante construir un pensum personal a partir del oficial:
+agregar o modificar prerrequisitos, incluir asignaturas cursadas fuera del plan,
+y exportar el resultado como código JSON para compartir o enviar al mantenedor.
+
+\subsection{Soporte multi-carrera}
+
+Los datos de cada carrera se definen en dos archivos JSON independientes
+(\texttt{data\_CARR.json} y \texttt{colors\_CARR.json}), lo que permite agregar
+o actualizar carreras sin modificar el código. Actualmente soporta 8 carreras del PCJIC:
+
+\begin{multicols}{2}
+\begin{itemize}
+  \item Ingeniería Informática
+  \item Ingeniería Civil
+  \item Tecnología en Construcciones Civiles
+  \item Lic.\ en Ciencias Sociales
+  \item Administración Industrial
+  \item Esp.\ en Analítica de Datos
+  \item Tecnología en Gestión SST
+  \item Contaduría Pública
+\end{itemize}
+\end{multicols}
+
+% ─── Adaptaciones realizadas ─────────────────────────────────────────────────
+\section{Adaptaciones realizadas al fork}
+
+El proyecto original estaba orientado a la Universidad Santa María de Chile.
+Las adaptaciones incluyen:
+
+\begin{itemize}
+  \item Migración completa de terminología: «malla» → «pensum», «ramos» → «asignaturas».
+  \item Eliminación de la calculadora de prioridad USM (sistema de créditos chileno
+    sin equivalencia directa en Colombia).
+  \item Reemplazo de todos los datos de carreras por los pensum reales del PCJIC
+    sede Rionegro.
+  \item Adaptación de textos, meta tags, Open Graph y PWA manifest al contexto
+    del Politécnico Colombiano.
+  \item Integración de formulario propio para que estudiantes reporten errores
+    o propongan actualizaciones al pensum.
+  \item Actualización de pipeline CI/CD (GitHub Actions) para Node.js 24.
+  \item Corrección de un redirect hardcodeado en el bundle minificado que
+    impedía el funcionamiento fuera del dominio original.
+\end{itemize}
+
+% ─── Arquitectura y despliegue ────────────────────────────────────────────────
+\section{Arquitectura y despliegue}
+
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+  \textbf{\color{primary}Frontend} &
+    Aplicación 100\% estática (HTML + JS + CSS). Sin framework SPA;
+    el routing se maneja por parámetros de URL (\texttt{?m=CARR}) y
+    carga dinámica de vistas HTML parciales vía \texttt{fetch}. \\[4pt]
+  \textbf{\color{primary}Renderizado} &
+    D3.js v5 construye el grafo del pensum en SVG. Cada nodo es un
+    elemento \texttt{<g>} con rectángulos, texto y líneas de conexión
+    generados dinámicamente desde el JSON de la carrera. \\[4pt]
+  \textbf{\color{primary}Build} &
+    \texttt{npm run devBuild} minifica y concatena los archivos JS
+    en bundles por página (\texttt{min1.js}–\texttt{min4.js}).
+    GitHub Actions ejecuta el build en cada push a \texttt{master}
+    y despliega el artefacto en GitHub Pages. \\[4pt]
+  \textbf{\color{primary}PWA} &
+    Service Worker con precaché de assets estáticos. Soporte de
+    instalación en Android/iOS y modo oscuro automático via
+    \texttt{prefers-color-scheme}. \\
+\end{tabularx}
+
+% ─── Datos del proyecto ───────────────────────────────────────────────────────
+\section{Datos del proyecto}
+
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+  \textbf{Rol}          & Mantenedor del fork — adaptación, datos, correcciones y nuevas funcionalidades \\
+  \textbf{Estado}       & En producción (\url{https://foxyyts.github.io/pensum-interactivo/}) \\
+  \textbf{Licencia}     & MIT (heredada del proyecto original) \\
+  \textbf{Repositorio}  & \href{https://github.com/FoxyYTs/pensum-interactivo}{github.com/FoxyYTs/pensum-interactivo} \\
+  \textbf{Upstream}     & \href{https://github.com/booterman98/malla-interactiva}{github.com/booterman98/malla-interactiva} \\
+\end{tabularx}
+
+\vspace{12pt}
+{\color{rulecol}\hrule}
+\vspace{4pt}
+\begin{center}
+  \small\color{darkgray}
+  Documento generado para portafolio · Jose Andres Daza Gallego ·
+  \href{https://foxyyts.qzz.io}{foxyyts.qzz.io}
+\end{center}
+
+\end{document}
