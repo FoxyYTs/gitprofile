@@ -10,6 +10,8 @@ function App() {
     return saved === 'en' ? 'en' : 'es';
   });
 
+  document.documentElement.lang = lang;
+
   const toggleLang = () => {
     const next = lang === 'es' ? 'en' : 'es';
     localStorage.setItem(STORAGE_KEY, next);

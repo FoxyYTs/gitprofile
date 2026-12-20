@@ -130,6 +130,12 @@ export interface SanitizedI18n {
   organization: string;
   website: string;
   phone: string;
+  skills: string;
+  experience: string;
+  certification: string;
+  education: string;
+  githubSubtitle: string;
+  projectsSubtitle: string;
 }
 
 export interface SanitizedConfig {

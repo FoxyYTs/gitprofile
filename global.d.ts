@@ -317,6 +317,14 @@ interface I18n {
   organization?: string;
   website?: string;
   phone?: string;
+  skills?: string;
+  experience?: string;
+  certification?: string;
+  education?: string;
+  /** Use {n} for the count */
+  githubSubtitle?: string;
+  /** Use {n} for the count */
+  projectsSubtitle?: string;
 }
 
 interface Config {

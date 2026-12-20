@@ -26,31 +26,10 @@ const CONFIG_ES = {
       header: 'Mis Proyectos ✨',
       projects: [
         {
-          title: 'SGI LAB MANAGER - Visión General 📊',
+          title: 'SGI LAB MANAGER - Gestión del Laboratorio Integrado 🧪',
           description:
-            'Sistema integral de gestión de laboratorio para el Politécnico Colombiano Jaime Isaza Cadavid (Rionegro). App multi-plataforma en Flutter/Dart con backend Django REST. Infraestructura propia: Docker + Nginx + PostgreSQL + Cloudflare Zero Trust Tunnel. Módulo de impresiones 3D con encargos de varias piezas, abonos y seguimiento público por QR. Más de 450 tests Django · 60+ pytest e2e · 190+ tests Flutter. v1.2.0 (nov 2026) · en producción activa.',
+            'Sistema de gestión del Laboratorio Integrado del Politécnico Colombiano Jaime Isaza Cadavid (Rionegro), en producción desde 2024 y desarrollado de forma individual. Su mayor aporte: genera las etiquetas de seguridad química SGA/GHS (pictogramas, rombo NFPA 704, frases H/P y EPP) en PDF y en Word editable, en 4 tamaños según el envase y también para residuos; los datos se extraen de la ficha de seguridad en PDF con IA (Groq/Llama 3.1) y una persona los revisa antes de guardarlos. Además: inventario con alertas de stock, préstamos, horarios, informes PDF/Excel, formularios públicos por QR e impresiones 3D. Flutter (Android, web, escritorio) + Django REST + PostgreSQL, en Docker con Cloudflare Zero Trust, respaldos cifrados y monitoreo por Telegram. Más de 450 tests Django, 60+ e2e y 190+ Flutter. v1.2.0.',
           imageUrl: 'https://raw.githubusercontent.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND/main/frontend/docs/screenshots/02_dashboard.png',
-          link: 'https://sgilabmanager.foxyyts.qzz.io',
-        },
-        {
-          title: 'SGI LAB MANAGER - Inventario y Seguridad Química ⚗️',
-          description:
-            'Control de insumos (Implemento, Vidriería, Químico, Equipo) con semáforo de stock en tiempo real. Ficha GHS completa: pictogramas GHS01–GHS09, rombo NFPA 704, frases H/P, EPP. Extracción automática de FDS desde PDF con IA (Groq/Llama 3.1). Generación de etiquetas GHS en PDF en 4 formatos. Exportación a formato Colmena ARL.',
-          imageUrl: 'https://raw.githubusercontent.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND/main/frontend/docs/screenshots/04_ficha_sga.png',
-          link: 'https://github.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND',
-        },
-        {
-          title: 'SGI LAB MANAGER - Préstamos, Horarios e Informes 📋',
-          description:
-            'Flujo completo de préstamos (PENDIENTE → ACTIVO → DEVUELTO) con descuento de stock automático. Horario semanal Lun–Sáb con vistas de encargados y asignaturas. 6 tipos de informes en PDF y Excel. Formularios públicos por QR sin login para solicitudes, horas monitor y reportes de rotura.',
-          imageUrl: 'https://raw.githubusercontent.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND/main/frontend/docs/screenshots/08_informes.png',
-          link: 'https://github.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND',
-        },
-        {
-          title: 'SGI LAB MANAGER - Infraestructura y Seguridad 🔒',
-          description:
-            'Modo offline con SQLite y cola de sincronización automática. JWT con refresco transparente y blacklist. Respaldos automáticos cifrados (pg_dump → gzip → GPG AES-256 → GitHub privado). Monitor de disponibilidad cada 5 min con alertas por Telegram. Cloudflare Zero Trust: ningún puerto expuesto directamente.',
-          imageUrl: 'https://raw.githubusercontent.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND/main/frontend/docs/screenshots/03_inventario.png',
           link: 'https://github.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND',
         },
         {
@@ -79,15 +58,15 @@ const CONFIG_ES = {
   seo: {
     title: 'Portafolio de Jose Andres Daza Gallego',
     description: 'Portafolio personal de Jose Andres Daza Gallego, estudiante de Ingeniería Informática con experiencia en desarrollo web, desarrollo móvil, DevOps, administración de servidores, ciencia de datos y realidad virtual.',
-    imageURL: '',
+    imageURL: 'https://raw.githubusercontent.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND/main/frontend/docs/screenshots/02_dashboard.png',
   },
   social: {
     linkedin: 'jose-andres-daza-gallego',
-    x: 'FoxyYTs',
+    x: '',
     mastodon: '',
     researchGate: '',
     facebook: '',
-    instagram: 'foxy_yts',
+    instagram: '',
     reddit: '',
     threads: '',
     youtube: '',
@@ -97,8 +76,8 @@ const CONFIG_ES = {
     medium: '',
     dev: '',
     stackoverflow: '',
-    discord: 'foxyyts',
-    telegram: 'FoxyYTs',
+    discord: '',
+    telegram: '',
     website: 'https://foxyyts.qzz.io',
     phone: '',
     email: 'foxy200442@gmail.com',
@@ -143,13 +122,11 @@ const CONFIG_ES = {
   certifications: [
     {
       name: 'Curso de Git y GitHub 🌿',
-      body: 'Certifica el conocimiento en el manejo de Git y GitHub para control de versiones y flujos de trabajo colaborativos.',
       year: 'Diciembre 2025',
       link: 'https://platzi.com/p/JoseDaza/curso/11059-course/diploma/detalle/',
     },
     {
       name: 'Curso de Fundamentos de Ingeniería de Software',
-      body: 'Certifica el conocimiento en fundamentos, principios y buenas prácticas de la Ingeniería de Software.',
       year: 'Diciembre 2025',
       link: 'https://platzi.com/p/JoseDaza/curso/11997-course/diploma/detalle/',
     },
@@ -166,13 +143,11 @@ const CONFIG_ES = {
     },
     {
       name: 'Curso de Django 💻',
-      body: 'Certifica el conocimiento en el desarrollo web con el framework Django.',
       year: 'Agosto 2025',
       link: 'https://platzi.com/p/JoseDaza/curso/9574-course/diploma/detalle/',
     },
     {
       name: 'Curso de Python 🐍',
-      body: 'Certifica los conocimientos y la participación en el Curso de Python.',
       year: 'Agosto 2025',
       link: 'https://platzi.com/p/JoseDaza/curso/1104-course/diploma/detalle/',
     },
@@ -189,19 +164,16 @@ const CONFIG_ES = {
     },
     {
       name: 'Curso de Java SE Orientado a Objetos ☕',
-      body: 'Certifica el conocimiento en Java SE con enfoque en Programación Orientada a Objetos.',
       year: 'Septiembre 2023',
       link: 'https://platzi.com/p/JoseDaza/curso/1629-course/diploma/detalle/',
     },
     {
       name: 'Curso de Programación Orientada a Objetos 🧩',
-      body: 'Certifica el conocimiento en los principios y prácticas de la Programación Orientada a Objetos.',
       year: 'Abril 2023',
       link: 'https://platzi.com/p/JoseDaza/curso/1474-course/diploma/detalle/',
     },
     {
       name: 'Curso de Creación de Videojuegos 🎮',
-      body: 'Certifica la habilidad para crear videojuegos.',
       year: 'Enero 2021',
       link: 'https://platzi.com/p/JoseDaza/curso/1062-course/diploma/detalle/',
     },
@@ -245,6 +217,12 @@ const CONFIG_ES = {
     organization: 'Organización:',
     website: 'Sitio web:',
     phone: 'Teléfono:',
+    skills: 'Tecnologías',
+    experience: 'Experiencia',
+    certification: 'Certificaciones',
+    education: 'Educación',
+    githubSubtitle: '{n} repositorios destacados',
+    projectsSubtitle: '{n} proyectos',
   },
   enablePWA: true,
 };
@@ -275,31 +253,10 @@ const CONFIG_EN = {
       header: 'My Projects ✨',
       projects: [
         {
-          title: 'SGI LAB MANAGER - Overview 📊',
+          title: 'SGI LAB MANAGER - Integrated Lab Management 🧪',
           description:
-            'Full-featured lab management system for Politécnico Colombiano Jaime Isaza Cadavid (Rionegro). Cross-platform app in Flutter/Dart with Django REST backend. Own infrastructure: Docker + Nginx + PostgreSQL + Cloudflare Zero Trust Tunnel. 3D printing module with multi-part orders, partial payments and public QR tracking. 450+ Django tests · 60+ pytest e2e · 190+ Flutter tests. v1.2.0 (Nov 2026) · live in production.',
+            'Management system for the Integrated Laboratory at Politécnico Colombiano Jaime Isaza Cadavid (Rionegro), in production since 2024 and built solo. Its biggest contribution: it generates GHS chemical safety labels (pictograms, NFPA 704 diamond, H/P statements and PPE) as PDF and editable Word files, in 4 sizes depending on the container and also for waste; the data is extracted from the PDF safety data sheet with AI (Groq/Llama 3.1) and reviewed by a person before saving. Also: inventory with stock alerts, loans, schedules, PDF/Excel reports, public QR forms and 3D printing orders. Flutter (Android, web, desktop) + Django REST + PostgreSQL, on Docker with Cloudflare Zero Trust, encrypted backups and Telegram monitoring. 450+ Django tests, 60+ e2e and 190+ Flutter tests. v1.2.0.',
           imageUrl: 'https://raw.githubusercontent.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND/main/frontend/docs/screenshots/02_dashboard.png',
-          link: 'https://sgilabmanager.foxyyts.qzz.io',
-        },
-        {
-          title: 'SGI LAB MANAGER - Inventory & Chemical Safety ⚗️',
-          description:
-            'Supply control (Tools, Glassware, Chemicals, Equipment) with real-time stock traffic light. Full GHS sheet: GHS01–GHS09 pictograms, NFPA 704 diamond, H/P phrases, PPE. Automatic SDS extraction from PDF using AI (Groq/Llama 3.1). GHS label generation in PDF across 4 formats. Export to Colmena ARL format.',
-          imageUrl: 'https://raw.githubusercontent.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND/main/frontend/docs/screenshots/04_ficha_sga.png',
-          link: 'https://github.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND',
-        },
-        {
-          title: 'SGI LAB MANAGER - Loans, Schedules & Reports 📋',
-          description:
-            'Full loan workflow (PENDING → ACTIVE → RETURNED) with automatic stock deduction. Weekly schedule Mon–Sat with lab staff and subject views. 6 report types in PDF and Excel. Public QR forms (no login) for loan requests, monitor hours, and breakage reports.',
-          imageUrl: 'https://raw.githubusercontent.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND/main/frontend/docs/screenshots/08_informes.png',
-          link: 'https://github.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND',
-        },
-        {
-          title: 'SGI LAB MANAGER - Infrastructure & Security 🔒',
-          description:
-            'Offline mode with SQLite and automatic sync queue. Transparent JWT refresh with blacklist. Automated encrypted backups (pg_dump → gzip → GPG AES-256 → private GitHub). Availability monitor every 5 min with Telegram alerts. Cloudflare Zero Trust: no ports exposed directly.',
-          imageUrl: 'https://raw.githubusercontent.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND/main/frontend/docs/screenshots/03_inventario.png',
           link: 'https://github.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND',
         },
         {
@@ -328,15 +285,15 @@ const CONFIG_EN = {
   seo: {
     title: 'Portfolio — Jose Andres Daza Gallego',
     description: 'Personal portfolio of Jose Andres Daza Gallego, Computer Engineering student with experience in web development, mobile development, DevOps, server administration, data science, and virtual reality.',
-    imageURL: '',
+    imageURL: 'https://raw.githubusercontent.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND/main/frontend/docs/screenshots/02_dashboard.png',
   },
   social: {
     linkedin: 'jose-andres-daza-gallego',
-    x: 'FoxyYTs',
+    x: '',
     mastodon: '',
     researchGate: '',
     facebook: '',
-    instagram: 'foxy_yts',
+    instagram: '',
     reddit: '',
     threads: '',
     youtube: '',
@@ -346,8 +303,8 @@ const CONFIG_EN = {
     medium: '',
     dev: '',
     stackoverflow: '',
-    discord: 'foxyyts',
-    telegram: 'FoxyYTs',
+    discord: '',
+    telegram: '',
     website: 'https://foxyyts.qzz.io',
     phone: '',
     email: 'foxy200442@gmail.com',
@@ -392,13 +349,11 @@ const CONFIG_EN = {
   certifications: [
     {
       name: 'Git & GitHub Course 🌿',
-      body: 'Certifies knowledge in Git and GitHub for version control and collaborative workflows.',
       year: 'December 2025',
       link: 'https://platzi.com/p/JoseDaza/curso/11059-course/diploma/detalle/',
     },
     {
       name: 'Software Engineering Fundamentals Course',
-      body: 'Certifies knowledge of the fundamentals, principles and best practices of Software Engineering.',
       year: 'December 2025',
       link: 'https://platzi.com/p/JoseDaza/curso/11997-course/diploma/detalle/',
     },
@@ -415,13 +370,11 @@ const CONFIG_EN = {
     },
     {
       name: 'Django Course 💻',
-      body: 'Certifies knowledge in web development with the Django framework.',
       year: 'August 2025',
       link: 'https://platzi.com/p/JoseDaza/curso/9574-course/diploma/detalle/',
     },
     {
       name: 'Python Course 🐍',
-      body: 'Certifies knowledge and participation in the Python course.',
       year: 'August 2025',
       link: 'https://platzi.com/p/JoseDaza/curso/1104-course/diploma/detalle/',
     },
@@ -438,19 +391,16 @@ const CONFIG_EN = {
     },
     {
       name: 'Java SE Object-Oriented Programming ☕',
-      body: 'Certifies knowledge in Java SE with a focus on Object-Oriented Programming.',
       year: 'September 2023',
       link: 'https://platzi.com/p/JoseDaza/curso/1629-course/diploma/detalle/',
     },
     {
       name: 'Object-Oriented Programming Course 🧩',
-      body: 'Certifies knowledge of the principles and practices of Object-Oriented Programming.',
       year: 'April 2023',
       link: 'https://platzi.com/p/JoseDaza/curso/1474-course/diploma/detalle/',
     },
     {
       name: 'Game Development Course 🎮',
-      body: 'Certifies the ability to create video games.',
       year: 'January 2021',
       link: 'https://platzi.com/p/JoseDaza/curso/1062-course/diploma/detalle/',
     },

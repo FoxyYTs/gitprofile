@@ -133,6 +133,15 @@ export const getSanitizedConfig = (
         organization: config?.i18n?.organization || 'Organization:',
         website: config?.i18n?.website || 'Website:',
         phone: config?.i18n?.phone || 'Phone:',
+        skills: config?.i18n?.skills || 'Tech Stack',
+        experience: config?.i18n?.experience || 'Experience',
+        certification: config?.i18n?.certification || 'Certification',
+        education: config?.i18n?.education || 'Education',
+        githubSubtitle:
+          config?.i18n?.githubSubtitle ||
+          'Showcasing {n} featured repositories',
+        projectsSubtitle:
+          config?.i18n?.projectsSubtitle || 'Showcasing {n} projects',
       } as SanitizedI18n,
       footer: config?.footer,
       enablePWA: config?.enablePWA ?? true,

@@ -29,11 +29,13 @@ const ListItem = ({
 );
 
 const ExperienceCard = ({
+  title = 'Experience',
   experiences,
   loading,
 }: {
   experiences: SanitizedExperience[];
   loading: boolean;
+  title?: string;
 }) => {
   const renderSkeleton = () => {
     const array = [];
@@ -65,7 +67,7 @@ const ExperienceCard = ({
             {loading ? (
               skeleton({ widthCls: 'w-32', heightCls: 'h-8' })
             ) : (
-              <span className="text-base-content opacity-70">Experience</span>
+              <span className="text-base-content opacity-70">{title}</span>
             )}
           </h5>
         </div>

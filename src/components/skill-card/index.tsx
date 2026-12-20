@@ -1,11 +1,13 @@
 import { skeleton } from '../../utils';
 
 const SkillCard = ({
+  title = 'Tech Stack',
   loading,
   skills,
 }: {
   loading: boolean;
   skills: string[];
+  title?: string;
 }) => {
   const renderSkeleton = () => {
     const array = [];
@@ -28,7 +30,7 @@ const SkillCard = ({
             {loading ? (
               skeleton({ widthCls: 'w-32', heightCls: 'h-8' })
             ) : (
-              <span className="text-base-content opacity-70">Tech Stack</span>
+              <span className="text-base-content opacity-70">{title}</span>
             )}
           </h5>
         </div>

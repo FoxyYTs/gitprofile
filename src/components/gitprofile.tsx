@@ -189,8 +189,9 @@ const GitProfile = ({ config }: { config: Config }) => {
         <>
           <div className={`p-4 lg:p-10 min-h-full ${BG_COLOR}`}>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 rounded-box">
-              <div className="col-span-1">
-                <div className="grid grid-cols-1 gap-6">
+              {/* en móvil, contents deja los proyectos (order-1) justo después del perfil y el resto de la barra (order-2) al final */}
+              <div className="contents lg:block lg:col-span-1">
+                <div className="contents lg:grid lg:grid-cols-1 lg:gap-6">
                   {!sanitizedConfig.themeConfig.disableSwitch && (
                     <ThemeChanger
                       theme={theme}
@@ -213,33 +214,39 @@ const GitProfile = ({ config }: { config: Config }) => {
                     social={sanitizedConfig.social}
                     i18n={sanitizedConfig.i18n}
                   />
-                  {sanitizedConfig.skills.length !== 0 && (
-                    <SkillCard
-                      loading={loading}
-                      skills={sanitizedConfig.skills}
-                    />
-                  )}
-                  {sanitizedConfig.experiences.length !== 0 && (
-                    <ExperienceCard
-                      loading={loading}
-                      experiences={sanitizedConfig.experiences}
-                    />
-                  )}
-                  {sanitizedConfig.certifications.length !== 0 && (
-                    <CertificationCard
-                      loading={loading}
-                      certifications={sanitizedConfig.certifications}
-                    />
-                  )}
-                  {sanitizedConfig.educations.length !== 0 && (
-                    <EducationCard
-                      loading={loading}
-                      educations={sanitizedConfig.educations}
-                    />
-                  )}
+                  <div className="order-2 grid grid-cols-1 gap-6 lg:contents">
+                    {sanitizedConfig.skills.length !== 0 && (
+                      <SkillCard
+                        loading={loading}
+                        skills={sanitizedConfig.skills}
+                        title={sanitizedConfig.i18n.skills}
+                      />
+                    )}
+                    {sanitizedConfig.experiences.length !== 0 && (
+                      <ExperienceCard
+                        loading={loading}
+                        experiences={sanitizedConfig.experiences}
+                        title={sanitizedConfig.i18n.experience}
+                      />
+                    )}
+                    {sanitizedConfig.certifications.length !== 0 && (
+                      <CertificationCard
+                        loading={loading}
+                        certifications={sanitizedConfig.certifications}
+                        title={sanitizedConfig.i18n.certification}
+                      />
+                    )}
+                    {sanitizedConfig.educations.length !== 0 && (
+                      <EducationCard
+                        loading={loading}
+                        educations={sanitizedConfig.educations}
+                        title={sanitizedConfig.i18n.education}
+                      />
+                    )}
+                  </div>
                 </div>
               </div>
-              <div className="lg:col-span-2 col-span-1">
+              <div className="lg:col-span-2 col-span-1 order-1 lg:order-none">
                 <div className="grid grid-cols-1 gap-6">
                   {sanitizedConfig.projects.github.display && (
                     <GithubProjectCard
@@ -248,6 +255,7 @@ const GitProfile = ({ config }: { config: Config }) => {
                       githubProjects={githubProjects}
                       loading={loading}
                       googleAnalyticsId={sanitizedConfig.googleAnalytics.id}
+                      subtitle={sanitizedConfig.i18n.githubSubtitle}
                     />
                   )}
                   {sanitizedConfig.publications.length !== 0 && (
@@ -264,6 +272,7 @@ const GitProfile = ({ config }: { config: Config }) => {
                         sanitizedConfig.projects.external.projects
                       }
                       googleAnalyticId={sanitizedConfig.googleAnalytics.id}
+                      subtitle={sanitizedConfig.i18n.projectsSubtitle}
                     />
                   )}
                   {sanitizedConfig.blog.display && (

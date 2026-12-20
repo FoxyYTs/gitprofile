@@ -9,11 +9,13 @@ const ExternalProjectCard = ({
   header,
   loading,
   googleAnalyticId,
+  subtitle = 'Showcasing {n} projects',
 }: {
   externalProjects: SanitizedExternalProject[];
   header: string;
   loading: boolean;
   googleAnalyticId?: string;
+  subtitle?: string;
 }) => {
   const renderSkeleton = () => {
     const array = [];
@@ -112,7 +114,7 @@ const ExternalProjectCard = ({
                       </div>
                     </div>
                   )}
-                  <p className="mt-2 text-base-content text-sm text-justify">
+                  <p className="mt-2 text-base-content text-sm text-left">
                     {item.description}
                   </p>
                 </div>
@@ -151,7 +153,10 @@ const ExternalProjectCard = ({
                   <div className="text-base-content/60 text-xs sm:text-sm mt-1 truncate">
                     {loading
                       ? skeleton({ widthCls: 'w-32', heightCls: 'h-4' })
-                      : `Showcasing ${externalProjects.length} projects`}
+                      : subtitle.replace(
+                          '{n}',
+                          String(externalProjects.length),
+                        )}
                   </div>
                 </div>
               </div>

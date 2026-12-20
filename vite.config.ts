@@ -33,6 +33,8 @@ export default defineConfig({
       ? [
           VitePWA({
             registerType: 'autoUpdate',
+            // un portafolio no necesita modo sin conexión y el SW servía versiones viejas: este SW se desregistra solo
+            selfDestroying: true,
             workbox: {
               navigateFallback: undefined,
             },

@@ -23,11 +23,13 @@ const ListItem = ({
 );
 
 const EducationCard = ({
+  title = 'Education',
   loading,
   educations,
 }: {
   loading: boolean;
   educations: SanitizedEducation[];
+  title?: string;
 }) => {
   const renderSkeleton = () => {
     const array = [];
@@ -60,7 +62,7 @@ const EducationCard = ({
             {loading ? (
               skeleton({ widthCls: 'w-32', heightCls: 'h-8' })
             ) : (
-              <span className="text-base-content opacity-70">Education</span>
+              <span className="text-base-content opacity-70">{title}</span>
             )}
           </h5>
         </div>

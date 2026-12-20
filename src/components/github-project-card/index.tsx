@@ -10,12 +10,14 @@ const GithubProjectCard = ({
   loading,
   limit,
   googleAnalyticsId,
+  subtitle = 'Showcasing {n} featured repositories',
 }: {
   header: string;
   githubProjects: GithubProject[];
   loading: boolean;
   limit: number;
   googleAnalyticsId?: string;
+  subtitle?: string;
 }) => {
   if (!loading && githubProjects.length === 0) {
     return;
@@ -157,7 +159,7 @@ const GithubProjectCard = ({
                   <div className="text-base-content/60 text-xs sm:text-sm mt-1 truncate">
                     {loading
                       ? skeleton({ widthCls: 'w-32', heightCls: 'h-4' })
-                      : `Showcasing ${githubProjects.length} featured repositories`}
+                      : subtitle.replace('{n}', String(githubProjects.length))}
                   </div>
                 </div>
               </div>
