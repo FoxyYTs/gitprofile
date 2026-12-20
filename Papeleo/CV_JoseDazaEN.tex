@@ -98,9 +98,9 @@ with multidisciplinary teams, and deliver technical solutions in real-world envi
 \begin{tabularx}{\textwidth}{@{} >{\bfseries\color{darkgray}}l X @{}}
 Languages            & Python, Java, JavaScript, TypeScript, Dart, C++, C\# \\[2pt]
 Front-End            & HTML, CSS, Flutter, D3.js \\[2pt]
-Back-End             & Django, Celery, Node.js, PHP, pytest \\[2pt]
-Databases            & MySQL, PostgreSQL, PostGIS, MongoDB, Redis \\[2pt]
-DevOps / Infra       & Git, Docker, Kubernetes, Nginx, Gunicorn, Cloudflare \\[2pt]
+Back-End             & Django, FastAPI, Celery, Node.js, PHP, pytest \\[2pt]
+Databases            & MySQL, SQLite, PostgreSQL, PostGIS, MongoDB, Redis \\[2pt]
+DevOps / Infra       & Git, Docker, Kubernetes, AWS, Terraform, Nginx, Gunicorn, Cloudflare \\[2pt]
 3D / VR              & Unity, Blender, OpenXR, Meta XR SDK \\[2pt]
 AI / Data            & scikit-learn, Groq (Llama 3.1), Google Cloud TTS \\[2pt]
 Methodologies        & Scrum \\[2pt]
@@ -191,8 +191,8 @@ Wildfire early-warning system for Colombia, built solo as my capstone project. I
 NASA FIRMS and INPE hotspots every 3 hours (over 880 thousand records) and cross-references
 UNGRD and IDEAM historical data; alerts are grouped and delivered through Telegram.
 Recurrent-zone model with scikit-learn across 1,122 municipalities. Django REST, PostGIS
-and Celery, with a Flutter web and Android app. In production with Docker and Cloudflare
-Tunnel, CI on GitHub Actions and 240+ tests.
+and Celery, with a Flutter web and Android app (Google Play closed testing). v0.9.0 in production with
+Docker and Cloudflare Tunnel, CI on GitHub Actions, 280+ backend and 110+ Flutter tests.
 
 \vspace{6pt}
 \noindent\textbf{\color{primary}Interactive Academic Curriculum — PCJIC Rionegro} \hfill
@@ -212,14 +212,15 @@ Chilean open-source project, with full terminology migration and new features.
 Successor to the Immersive Learning Environments research group. Virtual lab platform
 for the Politécnico's Meta Quest 2 headsets, reusing the Bloque R27 spaces digitized
 during the research group as the setting for interactive lab sessions. 4 modules
-(Physics, Waves \& Optics, Chemistry, Electricity \& Magnetism) with 12 guided
-practices plus one VR-exclusive practice per module. Built with Unity 6.3 LTS, C\#,
+(Physics, Waves \& Optics, Chemistry, Electricity \& Magnetism) based on the
+university lab guides; the 4 demo practices (kinematics, pendulum, titration and Ohm's law)
+already run on desktop. Built with Unity 6.3 LTS, C\#,
 OpenXR, and Meta XR SDK. Three modes: Meta Quest 2 standalone, PC VR, and desktop.
 
 % ─── Education ────────────────────────────────────────────────────────────────
 \section{Education}
 
-\eduentry{B.Eng.\ in Computer Engineering \textmd{--- in progress, 9th semester}}{Politécnico Colombiano Jaime Isaza Cadavid}{August 2022}{Expected 2027}
+\eduentry{B.Eng.\ in Computer Engineering \textmd{--- in progress, 9th semester completed}}{Politécnico Colombiano Jaime Isaza Cadavid}{August 2022}{Expected 2027}
 
 \vspace{4pt}
 \eduentry{Technical High School Diploma in Programming}{I.E. INEM José Félix de Restrepo}{February 2015}{December 2020}

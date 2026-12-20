@@ -56,7 +56,7 @@ const CONFIG_ES = {
         {
           title: 'Vigía - Alertas de Incendios Forestales 🔥',
           description:
-            'Sistema de alerta temprana de incendios forestales en Colombia, desarrollado de forma individual como Proyecto Integrador. Ingesta cada 3 horas focos de NASA FIRMS e INPE, ya con más de 880 mil focos, y cruza históricos de UNGRD e IDEAM. Las alertas se agrupan y llegan por Telegram a un canal de revisión. Modelo de zonas recurrentes con scikit-learn sobre 1.122 municipios. Django REST + PostGIS + Celery, app Flutter web y Android (prueba interna en Google Play). En producción con Docker y Cloudflare Tunnel, CI en GitHub Actions y más de 240 tests.',
+            'Sistema de alerta temprana de incendios forestales en Colombia, desarrollado de forma individual como Proyecto Integrador. Ingesta cada 3 horas focos de NASA FIRMS e INPE, ya con más de 880 mil focos, y cruza históricos de UNGRD e IDEAM. Las alertas se agrupan y llegan por Telegram a un canal de revisión. Modelo de zonas recurrentes con scikit-learn sobre 1.122 municipios. Django REST + PostGIS + Celery, app Flutter web y Android (prueba cerrada en Google Play). v0.9.0 en producción con Docker y Cloudflare Tunnel, CI en GitHub Actions, más de 280 tests de backend y 110+ de Flutter.',
           imageUrl: 'https://raw.githubusercontent.com/FoxyYTs/Vigia/main/app/design/play-store/icono-512.png',
           link: 'https://vigia.foxyyts.qzz.io',
         },
@@ -109,9 +109,9 @@ const CONFIG_ES = {
   skills: [
     'Python', 'Java', 'JavaScript', 'TypeScript', 'C++', 'C#', 'Dart',
     'HTML', 'CSS', 'Flutter',
-    'Node.js', 'PHP', 'Django', 'pytest',
-    'MySQL', 'PostgreSQL', 'PostGIS', 'MongoDB', 'Redis', 'Celery',
-    'Git', 'Docker', 'Kubernetes', 'Nginx', 'Cloudflare', 'Gunicorn',
+    'Node.js', 'PHP', 'Django', 'FastAPI', 'pytest',
+    'MySQL', 'SQLite', 'PostgreSQL', 'PostGIS', 'MongoDB', 'Redis', 'Celery',
+    'Git', 'Docker', 'Kubernetes', 'AWS', 'Terraform', 'Nginx', 'Cloudflare', 'Gunicorn',
     'Unity', 'Blender', 'OpenXR', 'Meta XR SDK',
     'D3.js', 'scikit-learn', 'Groq (Llama 3.1)', 'Google Cloud TTS',
     'Scrum',
@@ -211,7 +211,7 @@ const CONFIG_ES = {
       institution: 'Politécnico Colombiano Jaime Isaza Cadavid',
       degree: 'Ingeniería Informática 🎓',
       from: 'Agosto 2022',
-      to: 'Presente (9.º Semestre)',
+      to: 'Presente (9.º semestre cursado)',
     },
     {
       institution: 'Institución Educativa Inem José Félix de Restrepo',
@@ -305,7 +305,7 @@ const CONFIG_EN = {
         {
           title: 'Vigía - Wildfire Alerts 🔥',
           description:
-            'Wildfire early-warning system for Colombia, built solo as my capstone project. Ingests NASA FIRMS and INPE hotspots every 3 hours, now over 880 thousand records, and cross-references UNGRD and IDEAM historical data. Alerts are grouped and delivered through Telegram to a review channel. Recurrent-zone model with scikit-learn across 1,122 municipalities. Django REST + PostGIS + Celery, Flutter web and Android app (Google Play internal testing). In production with Docker and Cloudflare Tunnel, CI on GitHub Actions and 240+ tests.',
+            'Wildfire early-warning system for Colombia, built solo as my capstone project. Ingests NASA FIRMS and INPE hotspots every 3 hours, now over 880 thousand records, and cross-references UNGRD and IDEAM historical data. Alerts are grouped and delivered through Telegram to a review channel. Recurrent-zone model with scikit-learn across 1,122 municipalities. Django REST + PostGIS + Celery, Flutter web and Android app (Google Play closed testing). v0.9.0 in production with Docker and Cloudflare Tunnel, CI on GitHub Actions, 280+ backend tests and 110+ Flutter tests.',
           imageUrl: 'https://raw.githubusercontent.com/FoxyYTs/Vigia/main/app/design/play-store/icono-512.png',
           link: 'https://vigia.foxyyts.qzz.io',
         },
@@ -358,9 +358,9 @@ const CONFIG_EN = {
   skills: [
     'Python', 'Java', 'JavaScript', 'TypeScript', 'C++', 'C#', 'Dart',
     'HTML', 'CSS', 'Flutter',
-    'Node.js', 'PHP', 'Django', 'pytest',
-    'MySQL', 'PostgreSQL', 'PostGIS', 'MongoDB', 'Redis', 'Celery',
-    'Git', 'Docker', 'Kubernetes', 'Nginx', 'Cloudflare', 'Gunicorn',
+    'Node.js', 'PHP', 'Django', 'FastAPI', 'pytest',
+    'MySQL', 'SQLite', 'PostgreSQL', 'PostGIS', 'MongoDB', 'Redis', 'Celery',
+    'Git', 'Docker', 'Kubernetes', 'AWS', 'Terraform', 'Nginx', 'Cloudflare', 'Gunicorn',
     'Unity', 'Blender', 'OpenXR', 'Meta XR SDK',
     'D3.js', 'scikit-learn', 'Groq (Llama 3.1)', 'Google Cloud TTS',
     'Scrum',
@@ -460,7 +460,7 @@ const CONFIG_EN = {
       institution: 'Politécnico Colombiano Jaime Isaza Cadavid',
       degree: 'B.Eng. in Computer Engineering 🎓',
       from: 'August 2022',
-      to: 'Present (9th Semester)',
+      to: 'Present (9th semester completed)',
     },
     {
       institution: 'I.E. INEM José Félix de Restrepo',
