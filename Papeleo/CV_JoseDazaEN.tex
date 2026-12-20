@@ -1,10 +1,10 @@
 \documentclass[11pt, a4paper]{article}
 
-% ─── Packages ────────────────────────────────────────────────────────────────
+% ─── Paquetes ────────────────────────────────────────────────────────────────
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[english]{babel}
-\usepackage[top=1.8cm, bottom=1.8cm, left=2cm, right=2cm]{geometry}
+\usepackage[top=1.5cm, bottom=1.5cm, left=2cm, right=2cm]{geometry}
 \usepackage{graphicx}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -17,15 +17,16 @@
 \usepackage{array}
 \usepackage{multicol}
 \usepackage{fontawesome5}
+\usepackage{needspace}
 
-% ─── Colors ──────────────────────────────────────────────────────────────────
+% ─── Colores ─────────────────────────────────────────────────────────────────
 \definecolor{primary}{HTML}{1A237E}
 \definecolor{accent}{HTML}{3F51B5}
 \definecolor{darkgray}{HTML}{424242}
 \definecolor{lightgray}{HTML}{F5F5F5}
 \definecolor{rulecol}{HTML}{C5CAE9}
 
-% ─── Hyperref ─────────────────────────────────────────────────────────────────
+% ─── Hyperref ────────────────────────────────────────────────────────────────
 \hypersetup{
   colorlinks=true,
   urlcolor=accent,
@@ -36,16 +37,16 @@
 
 \pagestyle{empty}
 
-% ─── Section format ───────────────────────────────────────────────────────────
+% ─── Secciones ───────────────────────────────────────────────────────────────
 \titleformat{\section}
   {\large\bfseries\color{primary}}{}{0em}{}[{\color{rulecol}\titlerule[1pt]}]
 \titlespacing{\section}{0pt}{10pt}{5pt}
 
-% ─── Compact lists ────────────────────────────────────────────────────────────
+% ─── Listas compactas ────────────────────────────────────────────────────────
 \setlist[itemize]{leftmargin=1.4em, itemsep=1pt, topsep=2pt, parsep=0pt}
 \setlist[enumerate]{leftmargin=1.4em, itemsep=1pt, topsep=2pt, parsep=0pt}
 
-% ─── Experience entry command ─────────────────────────────────────────────────
+% ─── Comando para entrada de experiencia ─────────────────────────────────────
 \newcommand{\expentry}[4]{%
   \noindent
   \begin{tabularx}{\textwidth}{@{}X r@{}}
@@ -54,7 +55,7 @@
   \end{tabularx}%
 }
 
-% ─── Education entry command ──────────────────────────────────────────────────
+% ─── Comando para entrada de educación ───────────────────────────────────────
 \newcommand{\eduentry}[4]{%
   \noindent
   \begin{tabularx}{\textwidth}{@{}X r@{}}
@@ -66,12 +67,12 @@
 % ═════════════════════════════════════════════════════════════════════════════
 \begin{document}
 
-% ─── Header ───────────────────────────────────────────────────────────────────
+% ─── Header ──────────────────────────────────────────────────────────────────
 \begin{center}
   {\Huge\bfseries\color{primary} Jose Andres Daza Gallego}\\[4pt]
-  {\large\color{accent} Computer Engineering Student · Technical Diploma in Programming}\\[8pt]
+  {\large\color{accent} Software Developer (backend · DevOps) · Computer Engineering Student}\\[8pt]
   \small
-  \faPhone\ Available upon request \quad
+  Antioquia, Colombia \quad
   \faEnvelope\ \href{mailto:foxy200442@gmail.com}{foxy200442@gmail.com} \quad
   \faGithub\ \href{https://github.com/FoxyYTs}{github.com/FoxyYTs}\\[3pt]
   \faLinkedin\ \href{https://www.linkedin.com/in/jose-andres-daza-gallego/}{linkedin.com/in/jose-andres-daza-gallego} \quad
@@ -82,189 +83,133 @@
 {\color{rulecol}\rule{\textwidth}{1.5pt}}
 \vspace{2pt}
 
-% ─── Summary ──────────────────────────────────────────────────────────────────
-\section{Summary}
+% ─── Profile ─────────────────────────────────────────────────────────────────
+\section{Profile}
 
-Computer Engineering student with hands-on experience in cross-platform software
-development, server administration, and laboratory management. Creator of
-\textbf{SGI LAB MANAGER}, a full-featured lab management system currently in production,
-built with Flutter and Django, and of \textbf{Vigía}, a satellite-based wildfire
-early-warning system. Proven ability to lead projects end-to-end, collaborate
-with multidisciplinary teams, and deliver technical solutions in real-world environments.
+Final-year Computer Engineering student who builds and runs production systems. I built
+\textbf{SGI LAB MANAGER} on my own, in use at the Politécnico's Integrated Laboratory since 2024,
+and \textbf{Vigía}, a wildfire early-warning system that processes over 880,000 satellite
+hotspots. Strong in backend with Python and Django, Flutter apps, and deployment with Docker,
+Nginx and Cloudflare. I use language models and coding assistants in my daily work, always
+backed by code review and automated tests.
 
-% ─── Technical Skills ─────────────────────────────────────────────────────────
-\section{Technical Skills}
-
-\begin{tabularx}{\textwidth}{@{} >{\bfseries\color{darkgray}}l X @{}}
-Languages            & Python, Java, JavaScript, TypeScript, Dart, C++, C\# \\[2pt]
-Front-End            & HTML, CSS, Flutter, D3.js \\[2pt]
-Back-End             & Django, FastAPI, Celery, Node.js, PHP, pytest \\[2pt]
-Databases            & MySQL, SQLite, PostgreSQL, PostGIS, MongoDB, Redis \\[2pt]
-DevOps / Infra       & Git, Docker, Kubernetes, AWS, Terraform, Nginx, Gunicorn, Cloudflare \\[2pt]
-3D / VR              & Unity, Blender, OpenXR, Meta XR SDK \\[2pt]
-AI / Data            & scikit-learn, Groq (Llama 3.1), Google Cloud TTS \\[2pt]
-Methodologies        & Scrum \\[2pt]
-Operating Systems    & Linux (Ubuntu, Kali, Arch), Bash, Windows \\
-\end{tabularx}
-
-\medskip
-\noindent\textbf{\color{darkgray}Soft Skills:}
-Leadership, effective communication, problem-solving, teamwork.
-
-% ─── Experience ───────────────────────────────────────────────────────────────
+% ─── Experience ──────────────────────────────────────────────────────────────
 \section{Experience}
 
-\expentry{SGI LAB MANAGER}{Creator \& Lead Developer}{February 2024}{Present}
+\expentry{SGI LAB MANAGER — Integrated Laboratory, Politécnico Colombiano JIC}{Creator and sole developer}{February 2024}{Present}
 
 \begin{itemize}
-  \item Designed, developed, and launched the first version of a full lab management
-        system for Politécnico Colombiano Jaime Isaza Cadavid.
-  \item Cross-platform architecture with \textbf{Flutter/Dart} (Android, Web, Windows, Linux)
-        and \textbf{Django REST Framework} backend on PostgreSQL 15.
-  \item Full DevOps ownership: Docker Compose, Nginx, Gunicorn, Cloudflare Zero Trust
-        Tunnel, automated encrypted backups (GPG AES-256), and Telegram monitoring.
-  \item Modules: GHS chemical safety inventory with AI-powered SDS extraction
-        (Groq/Llama 3.1), loans, weekly scheduling, 6 PDF report types, public
-        QR forms, and 3D printing orders (multi-part orders, partial payments, QR tracking).
-  \item 450+ Django tests, 60+ pytest e2e, and 190+ Flutter tests. v1.2.0 (Nov 2026).
-        End-to-end ownership: planning, architecture, development, deployment, and
-        ongoing maintenance.
+  \item Automated the lab's \textbf{GHS chemical safety labels}: the system extracts about 30
+        fields from the PDF safety data sheet with a language model (Groq/Llama 3.1), a person
+        reviews them, and it produces the label (pictograms, NFPA 704 diamond, H/P statements,
+        PPE) as a PDF or an editable Word file, in 4 sizes depending on the container, plus the
+        waste labels in the Laboratory Center's format.
+  \item Full system with \textbf{Flutter} (Android, web, desktop) and \textbf{Django REST} on
+        PostgreSQL: inventory with stock alerts, loans, schedules, 6 PDF/Excel report types,
+        public QR forms and 3D printing orders with partial payments.
+  \item Production operations: Docker Compose, Nginx, Gunicorn and Cloudflare Zero Trust with no
+        exposed ports, encrypted backups (GPG AES-256) and monitoring every 5 minutes with
+        Telegram alerts.
+  \item Quality: 450+ Django tests, 60+ e2e and 190+ Flutter tests; SRS/SDD documentation
+        (IEEE 29148/1016) and an OWASP Top 10 audit with 13 vulnerabilities fixed.
 \end{itemize}
-
-\vspace{6pt}
-\expentry{Politécnico Colombiano Jaime Isaza Cadavid}{Laboratory Monitor}{February 2024}{Present}
-
-\begin{itemize}
-  \item Part of the two-person lab monitor team; previously, support was handled
-        exclusively by the two full-time lab technicians.
-  \item Provide daily technical support to students and faculty, managing preventive
-        and corrective maintenance of equipment and specialized software.
-  \item Operational needs identified in this role led to the development of
-        \textbf{SGI LAB MANAGER}, now in active production.
-\end{itemize}
-
-\vspace{6pt}
-\expentry{Politécnico Colombiano Jaime Isaza Cadavid}{Server Administrator}{January 2024}{Present}
-
-\begin{itemize}
-  \item Configured and administer the institutional server hosting the production
-        environment of \textbf{SGI LAB MANAGER}: Docker Compose, Nginx, Gunicorn,
-        and Cloudflare Zero Trust Tunnel.
-  \item Maintain a personal homelab that mirrors the production infrastructure,
-        used as a development and testing environment before deploying changes to
-        the institutional server.
-\end{itemize}
-
-\vspace{6pt}
-\expentry{Immersive Learning Environments Research Group}{VR Researcher \& Developer — Politécnico Colombiano Jaime Isaza Cadavid}{2023}{August 2026}
-
-\textit{\small\color{darkgray}Project concluded due to loss of institutional research support.}
-
-\begin{itemize}
-  \item Co-founding member of the research group since its formation in October 2023.
-  \item Developed immersive 3D environments in Unity and VRChat with Meta Quest 2,
-        including the navigable Bloque R27 model and the Politécnico virtual campus.
-  \item The 3D assets produced during this project serve as the foundation for the
-        ongoing Virtual VR Laboratory.
-\end{itemize}
-
-% ─── Projects ─────────────────────────────────────────────────────────────────
-\section{Notable Projects}
-
-\noindent\textbf{\color{primary}SGI LAB MANAGER} \hfill
-\href{https://github.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND}{\small\faGithub\ FoxyYTs/SGI\_LAB\_MANAGER\_FRONTEND}
-
-Cross-platform lab management platform (Android, Web, Windows, Linux) built with
-Flutter/Dart and Django REST Framework. Own infrastructure: Docker Compose, Nginx,
-Gunicorn, PostgreSQL 15, Cloudflare Zero Trust Tunnel, and automated encrypted backups
-(GPG AES-256) with Telegram monitoring. Modules: GHS inventory with AI-powered SDS
-extraction (Groq/Llama 3.1), loans, weekly scheduling, 6 PDF report types, and public
-QR forms, and 3D printing orders. 450+ Django tests · 60+ pytest e2e · 190+ Flutter tests.
-v1.2.0 (Nov 2026).
-
-\vspace{6pt}
-\noindent\textbf{\color{primary}Vigía — Wildfire Alerts} \hfill
-\href{https://github.com/FoxyYTs/Vigia}{\small\faGithub\ FoxyYTs/Vigia} \quad
-\href{https://vigia.foxyyts.qzz.io}{\small\faGlobe\ Production site}
-
-Wildfire early-warning system for Colombia, built solo as my capstone project. Ingests
-NASA FIRMS and INPE hotspots every 3 hours (over 880 thousand records) and cross-references
-UNGRD and IDEAM historical data; alerts are grouped and delivered through Telegram.
-Recurrent-zone model with scikit-learn across 1,122 municipalities. Django REST, PostGIS
-and Celery, with a Flutter web and Android app (Google Play closed testing). v0.9.0 in production with
-Docker and Cloudflare Tunnel, CI on GitHub Actions, 280+ backend and 110+ Flutter tests.
-
-\vspace{6pt}
-\noindent\textbf{\color{primary}Interactive Academic Curriculum — PCJIC Rionegro} \hfill
-\href{https://github.com/FoxyYTs/pensum-interactivo}{\small\faGithub\ FoxyYTs/pensum-interactivo} \quad
-\href{https://foxyyts.github.io/pensum-interactivo}{\small\faGlobe\ Live site}
-
-Interactive curriculum visualizer for all 8 degree programs at the Rionegro campus of
-Politécnico Colombiano Jaime Isaza Cadavid. Directed graph with D3.js showing courses,
-prerequisites, credits, and completion percentage, with \texttt{localStorage} persistence.
-PWA deployed on GitHub Pages with automated CI/CD via GitHub Actions. Adapted fork of a
-Chilean open-source project, with full terminology migration and new features.
-
-\vspace{6pt}
-\noindent\textbf{\color{primary}Virtual VR Laboratory} \hfill
-\textit{\small\color{darkgray}In development — June 2026}
-
-Successor to the Immersive Learning Environments research group. Virtual lab platform
-for the Politécnico's Meta Quest 2 headsets, reusing the Bloque R27 spaces digitized
-during the research group as the setting for interactive lab sessions. 4 modules
-(Physics, Waves \& Optics, Chemistry, Electricity \& Magnetism) based on the
-university lab guides; the 4 demo practices (kinematics, pendulum, titration and Ohm's law)
-already run on desktop. Built with Unity 6.3 LTS, C\#,
-OpenXR, and Meta XR SDK. Three modes: Meta Quest 2 standalone, PC VR, and desktop.
-
-% ─── Education ────────────────────────────────────────────────────────────────
-\section{Education}
-
-\eduentry{B.Eng.\ in Computer Engineering \textmd{--- in progress, 9th semester completed}}{Politécnico Colombiano Jaime Isaza Cadavid}{August 2022}{Expected 2027}
 
 \vspace{4pt}
-\eduentry{Technical High School Diploma in Programming}{I.E. INEM José Félix de Restrepo}{February 2015}{December 2020}
+\expentry{Politécnico Colombiano Jaime Isaza Cadavid}{Lab monitor and server administrator}{January 2024}{Present}
 
-% ─── Additional Education ─────────────────────────────────────────────────────
-\section{Additional Education \& Certifications}
-
-\begin{itemize}[itemsep=1pt]
-  \item \textbf{Git \& GitHub} — Platzi (Dec 2025)
-  \item \textbf{Software Engineering Fundamentals} — Platzi (Dec 2025)
-  \item \textbf{MongoDB for SQL Professionals} — MongoDB Academy (Nov 2025)
-  \item \textbf{Linux Essentials} — LPI / Cisco (Nov 2025)
-  \item \textbf{Django} — Platzi (Aug 2025)
-  \item \textbf{Python} — Platzi (Aug 2025)
-  \item \textbf{Certified Kubernetes Administrator (CKA) with Practice Tests} — Udemy / KodeKloud (Apr 2025)
-  \item \textbf{PL DEVOPS} — SoftServe Academy (Jun 2025)
-  \item \textbf{Java SE Object-Oriented Programming} — Platzi (Sep 2023)
-  \item \textbf{Object-Oriented Programming} — Platzi (Apr 2023)
-  \item \textbf{Personal Development G8 - ONE} — Alura \& Oracle (Jan 2025)
-  \item \textbf{Game Development} — Platzi (Jan 2021)
+\begin{itemize}
+  \item Daily technical support for students and faculty, and maintenance of the Integrated
+        Laboratory's equipment and software, alongside another monitor and the lab staff.
+  \item Set up and administer the institutional server that hosts SGI LAB MANAGER; every change
+        is tested first on my own homelab, which mirrors production.
+  \item The needs I found in this role led to SGI LAB MANAGER.
 \end{itemize}
 
-% ─── Languages ────────────────────────────────────────────────────────────────
+\vspace{4pt}
+\expentry{Immersive Learning Environments Research Group — PCJIC}{Co-founder and VR researcher}{October 2023}{August 2026}
+
+\begin{itemize}
+  \item Modeled Bloque R27 in Unity and Blender together with Civil Engineering students, and we
+        built a virtual campus in VRChat for Meta Quest 2. Those models are the basis of the
+        Virtual VR Laboratory.
+\end{itemize}
+
+% ─── Projects ────────────────────────────────────────────────────────────────
+\needspace{8\baselineskip}
+\section{Projects}
+
+\noindent\textbf{\color{primary}Vigía — Wildfire alerts} \hfill
+\href{https://github.com/FoxyYTs/Vigia}{\small\faGithub\ FoxyYTs/Vigia} \quad
+\href{https://vigia.foxyyts.qzz.io}{\small\faGlobe\ Live}
+
+Capstone project, built solo. Ingests NASA FIRMS and INPE hotspots every 3 hours (over 880,000)
+and cross-references UNGRD and IDEAM historical data; alerts are grouped and sent through
+Telegram. Recurrent-zone model with scikit-learn across 1,122 municipalities. Django REST,
+PostGIS, Celery and Flutter (web and Android, Google Play closed testing); v0.9.0 on Docker, CI on
+GitHub Actions, 280+ backend tests and 110+ Flutter tests.
+
+\vspace{4pt}
+\noindent\textbf{\color{primary}Revela — Photo gallery on AWS} \hfill
+\textit{\small\color{darkgray}Academic, pair project · Nov 2026}
+
+A scaled-down Google Photos for the Cloud Computing course, with all infrastructure in
+Terraform: Lambda, S3 and CloudFront, face recognition with Rekognition, an assistant built with
+Strands agents on Bedrock, scheduled memories with EventBridge and SES, and 37 tests.
+
+\vspace{4pt}
+\noindent\textbf{\color{primary}AI-controlled pneumatic levitator} \hfill
+\textit{\small\color{darkgray}Academic, pair project · Dec 2026}
+
+Height control of a ball with an ESP32 and an ultrasonic sensor. Compared four controllers on
+the real hardware: fuzzy logic, neural network, Q-learning and a hybrid controller. Report in
+Spanish and English.
+
+\vspace{4pt}
+\noindent\textbf{\color{primary}Virtual VR Laboratory} \hfill
+\textit{\small\color{darkgray}In development}
+
+Lab practices for the Politécnico's Meta Quest 2 headsets, in Unity 6.3 LTS and OpenXR. The 4
+demo practices (kinematics, pendulum, titration and Ohm's law) already run on desktop.
+
+\vspace{4pt}
+\noindent\textbf{\color{primary}Interactive Curriculum} \hfill
+\href{https://foxyyts.github.io/pensum-interactivo}{\small\faGlobe\ Live}
+
+Prerequisite graph with D3.js for the 8 degree programs at the Rionegro campus; PWA on GitHub
+Pages with CI/CD.
+
+% ─── Skills ──────────────────────────────────────────────────────────────────
+\section{Technical skills}
+
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\color{darkgray}}l X @{}}
+Languages        & Python, Dart, JavaScript/TypeScript, C\#, Java, C++, Bash \\[2pt]
+Backend          & Django REST Framework, FastAPI, Celery, pytest, Node.js \\[2pt]
+Data             & PostgreSQL/PostGIS, SQLite, Redis, MongoDB \\[2pt]
+Infrastructure   & Docker, Nginx, Gunicorn, Cloudflare Zero Trust, GitHub Actions, Linux;
+                   AWS and Terraform (academic); Kubernetes (course) \\[2pt]
+Apps             & Flutter (Android, web, desktop), D3.js \\[2pt]
+AI               & Language models (Groq, Bedrock), scikit-learn, coding assistants \\[2pt]
+3D / VR          & Unity, Blender, OpenXR, Meta XR SDK \\
+\end{tabularx}
+
+% ─── Education ───────────────────────────────────────────────────────────────
+\section{Education}
+
+\eduentry{B.Eng.\ in Computer Engineering \textmd{--- 9th semester completed}}{Politécnico Colombiano Jaime Isaza Cadavid}{August 2022}{Expected 2027}
+
+\vspace{4pt}
+\eduentry{Programming Technician}{I.E. INEM José Félix de Restrepo}{February 2015}{December 2020}
+
+\vspace{4pt}
+\noindent\textbf{Certifications:}
+Linux Essentials, LPI (2025) · MongoDB for SQL Professionals (2025) ·
+PL DEVOPS, SoftServe Academy (2025) · CKA preparation course, Udemy/KodeKloud (2025) ·
+Django and Python, Platzi (2025).
+
+% ─── Languages and references ────────────────────────────────────────────────
 \section{Languages}
 
-\noindent\textbf{Spanish} — Native \hfill \textbf{English} — Intermediate (reading and technical proficiency)
-
-% ─── References ───────────────────────────────────────────────────────────────
-\section{References}
-
-\begin{itemize}[leftmargin=0pt, label={}, itemsep=6pt]
-  \item \textbf{Luz Delly Jaramillo Carmona} \textit{— Lab Supervisor, Politécnico Colombiano JIC}\\
-        \href{mailto:luzjaramillo@elpoli.edu.co}{luzjaramillo@elpoli.edu.co}
-  \item \textbf{Ángela Viviana Martínez Betancur} \textit{— Lab Supervisor, Politécnico Colombiano JIC}\\
-        \href{mailto:angelamartinez@elpoli.edu.co}{angelamartinez@elpoli.edu.co}
-  \item \textbf{Ariel Yesid Aristizábal Álzate} \textit{— Lab Supervisor, Politécnico Colombiano JIC}\\
-        \href{mailto:arielaristizabal@elpoli.edu.co}{arielaristizabal@elpoli.edu.co}
-\end{itemize}
-\small\textit{Phone numbers available upon request.}\normalsize
-
-% ─── Interests ────────────────────────────────────────────────────────────────
-\section{Interests \& Hobbies}
-
-\noindent
-\textbf{Electronics \& IoT}~· \mbox{\textbf{Motorcycle Mechanics}}~· \mbox{\textbf{Game Development}}~· \mbox{\textbf{DIY Projects}}~· \mbox{\textbf{Cybersecurity}}
+\noindent\textbf{Spanish} — native \hfill \textbf{English} — intermediate; reading and writing proficiency certified by PCJIC (2025)\\[2pt]
+\textit{\small Professional references available upon request.}
 
 \end{document}
