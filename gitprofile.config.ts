@@ -137,7 +137,7 @@ const CONFIG_ES = {
     },
     {
       name: 'Linux Essentials',
-      body: 'Certificación Linux Essentials del Linux Professional Institute.',
+      body: 'Insignia Linux Essentials de Cisco Networking Academy (con NDG): 24 laboratorios prácticos sobre Linux real.',
       year: 'Noviembre 2025',
       link: 'https://www.credly.com/badges/8cdf2b90-6313-418f-b203-78ab6e55f9aa',
     },
@@ -364,7 +364,7 @@ const CONFIG_EN = {
     },
     {
       name: 'Linux Essentials',
-      body: 'Linux Essentials certification by the Linux Professional Institute.',
+      body: 'Linux Essentials badge from Cisco Networking Academy (with NDG): 24 hands-on labs on a real Linux system.',
       year: 'November 2025',
       link: 'https://www.credly.com/badges/8cdf2b90-6313-418f-b203-78ab6e55f9aa',
     },
