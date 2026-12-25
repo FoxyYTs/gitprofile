@@ -28,7 +28,7 @@ const CONFIG_ES = {
         {
           title: 'SGI LAB MANAGER - Gestión del Laboratorio Integrado 🧪',
           description:
-            'Sistema de gestión del Laboratorio Integrado del Politécnico Colombiano Jaime Isaza Cadavid, en producción desde 2024 y desarrollado de forma individual. Su mayor aporte: genera las etiquetas de seguridad química SGA/GHS (pictogramas, rombo NFPA 704, frases H/P y EPP) en PDF y en Word editable, en 4 tamaños según el envase y también para residuos; los datos se extraen de la ficha de seguridad en PDF con IA (Groq/Llama 3.1) y una persona los revisa antes de guardarlos. Además: inventario con alertas de stock, préstamos, horarios, informes PDF/Excel, formularios públicos por QR e impresiones 3D. Flutter (Android, web, escritorio) + Django REST + PostgreSQL, en Docker con Cloudflare Zero Trust, respaldos cifrados y monitoreo por Telegram. Más de 450 tests Django, 60+ e2e y 190+ Flutter. v1.2.0.',
+            'Sistema de gestión del Laboratorio Integrado del Politécnico Colombiano Jaime Isaza Cadavid, en producción desde 2024. La primera versión (PHP y MySQL) la hice con otro desarrollador; la actual la reescribí por mi cuenta. Su mayor aporte: genera las etiquetas de seguridad química SGA/GHS (pictogramas, rombo NFPA 704, frases H/P y EPP) en PDF y en Word editable, en 4 tamaños según el envase y también para residuos; los datos se extraen de la ficha de seguridad en PDF con IA (Groq/Llama 3.1) y una persona los revisa antes de guardarlos. Además: inventario con alertas de stock, préstamos, horarios, informes PDF/Excel, formularios públicos por QR e impresiones 3D. Flutter (Android, web, escritorio) + Django REST + PostgreSQL, en Docker con Cloudflare Zero Trust, respaldos cifrados y monitoreo por Telegram. Más de 450 tests Django, 60+ e2e y 190+ Flutter. v1.2.0.',
           imageUrl: 'https://raw.githubusercontent.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND/main/frontend/docs/screenshots/02_dashboard.png',
           link: 'https://github.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND',
         },
@@ -106,9 +106,9 @@ const CONFIG_ES = {
     },
     {
       company: 'Politécnico Colombiano Jaime Isaza Cadavid',
-      position: 'Monitor de Laboratorio 🧪',
+      position: 'Monitor de Laboratorio (por semestres) 🧪',
       from: 'Febrero 2024',
-      to: 'Presente',
+      to: 'Diciembre 2026',
       companyLink: 'https://www.politecnicojic.edu.co/',
     },
     {
@@ -255,7 +255,7 @@ const CONFIG_EN = {
         {
           title: 'SGI LAB MANAGER - Integrated Lab Management 🧪',
           description:
-            'Management system for the Integrated Laboratory at Politécnico Colombiano Jaime Isaza Cadavid, in production since 2024 and built solo. Its biggest contribution: it generates GHS chemical safety labels (pictograms, NFPA 704 diamond, H/P statements and PPE) as PDF and editable Word files, in 4 sizes depending on the container and also for waste; the data is extracted from the PDF safety data sheet with AI (Groq/Llama 3.1) and reviewed by a person before saving. Also: inventory with stock alerts, loans, schedules, PDF/Excel reports, public QR forms and 3D printing orders. Flutter (Android, web, desktop) + Django REST + PostgreSQL, on Docker with Cloudflare Zero Trust, encrypted backups and Telegram monitoring. 450+ Django tests, 60+ e2e and 190+ Flutter tests. v1.2.0.',
+            'Management system for the Integrated Laboratory at Politécnico Colombiano Jaime Isaza Cadavid, in production since 2024. The first version (PHP and MySQL) was built with another developer; I rewrote the current one on my own. Its biggest contribution: it generates GHS chemical safety labels (pictograms, NFPA 704 diamond, H/P statements and PPE) as PDF and editable Word files, in 4 sizes depending on the container and also for waste; the data is extracted from the PDF safety data sheet with AI (Groq/Llama 3.1) and reviewed by a person before saving. Also: inventory with stock alerts, loans, schedules, PDF/Excel reports, public QR forms and 3D printing orders. Flutter (Android, web, desktop) + Django REST + PostgreSQL, on Docker with Cloudflare Zero Trust, encrypted backups and Telegram monitoring. 450+ Django tests, 60+ e2e and 190+ Flutter tests. v1.2.0.',
           imageUrl: 'https://raw.githubusercontent.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND/main/frontend/docs/screenshots/02_dashboard.png',
           link: 'https://github.com/FoxyYTs/SGI_LAB_MANAGER_FRONTEND',
         },
@@ -333,9 +333,9 @@ const CONFIG_EN = {
     },
     {
       company: 'Politécnico Colombiano Jaime Isaza Cadavid',
-      position: 'Laboratory Monitor 🧪',
+      position: 'Laboratory Monitor (semester-based) 🧪',
       from: 'February 2024',
-      to: 'Present',
+      to: 'December 2026',
       companyLink: 'https://www.politecnicojic.edu.co/',
     },
     {
